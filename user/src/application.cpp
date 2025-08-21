@@ -21,10 +21,25 @@
 /* This function is called once at start up ----------------------------------*/
 void setup()
 {
+    // Configure the on-board Blue LED
+    pinMode(D7, OUTPUT);
+
+    // Set a static IP for the module
+    Ethernet.setConfig(NetworkInterfaceConfig()
+    .source(NetworkInterfaceConfigSource::STATIC)
+    .address({192,168,15,2}, {255,255,255,0}));
 }
 
 /* This function loops forever -----------------------------------------------*/
 void loop()
 {
-    // This will run in a loop
+    // Toggle the Blue LED on and off
+    // NOTE: For blinky binaries to remain the same file size, the delay time should always take up the same number of bytes for each
+    //       e.g. delay(100) = 1 bytes (<256)
+    //       e.g. delay(256) = 2 bytes 
+    //       e.g. delay(60000) = 2 bytes (<65536)
+    digitalWrite(D7, HIGH); 
+    delay(1024); 
+    digitalWrite(D7, LOW); 
+    delay(1024);
 }

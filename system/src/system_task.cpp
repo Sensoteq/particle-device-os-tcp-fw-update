@@ -66,6 +66,7 @@
 #endif /* HAL_PLATFORM_BLE_SETUP */
 
 #include "backup_ram_hal.h"
+#include "system_update_tcp.h"
 
 using namespace particle;
 using namespace particle::system;
@@ -119,6 +120,11 @@ void Network_Setup(bool threaded)
 
     //Initialize spark protocol callbacks for all System modes
     Spark_Protocol_Init();
+        
+    // Start local TCP OTA server (demo)
+#if HAL_PLATFORM_ETHERNET || HAL_PLATFORM_WIFI
+    system_update_tcp_init();
+#endif
 }
 
 int cfod_count = 0;
@@ -522,6 +528,11 @@ void Spark_Idle_Events(bool force_events/*=false*/)
         manage_smart_config();
 
         manage_ip_config();
+
+        // Service local TCP OTA server (non-blocking)
+#if HAL_PLATFORM_ETHERNET || HAL_PLATFORM_WIFI
+        system_update_tcp_loop();
+#endif
 
         manage_cloud_connection(force_events);
 
